@@ -1,0 +1,38 @@
+{% extends 'events/base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<div class="mb-3">
+  <a href="{% url 'events:admin_create_event' %}" class="btn btn-primary me-2">Create Event</a>
+</div>
+
+<div class="row">
+  <div class="col-md-6">
+    <h4>Pending Events for Approval</h4>
+    <p class="text-muted">Open each event to allocate <strong>venue</strong> and <strong>resources</strong>, then approve or reject.</p>
+    {% if pending_events %}
+      <ul class="list-group mb-3">
+        {% for event in pending_events %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+              <strong>{{ event.name }}</strong><br>
+              <small>{{ event.start_datetime }}{% if event.venue %} at {{ event.venue }}{% else %} (venue not allocated yet){% endif %}</small>
+            </div>
+            <div class="text-end">
+              {% if event.venue and event.resources.count %}
+                <a href="{% url 'events:approve_event' event.pk %}" class="btn btn-success btn-sm me-2">Approve</a>
+              {% else %}
+                <a href="{% url 'events:admin_edit_event' event.pk %}?approve_after_save=1" class="btn btn-success btn-sm me-2">Approve</a>
+              {% endif %}
+              <a href="{% url 'events:reject_event' event.pk %}" class="btn btn-danger btn-sm">Reject</a>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No pending events.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

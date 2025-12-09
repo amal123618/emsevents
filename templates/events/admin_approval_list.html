@@ -1,0 +1,55 @@
+{% extends 'events/base.html' %}
+{% block content %}
+<h2>Events Pending Approval</h2>
+<p class="text-muted">Review teacher-proposed events. Allocate <strong>venue</strong> and <strong>resources</strong> first, then approve or reject.</p>
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Department</th>
+      <th>Date</th>
+      <th>Venue / Resources</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for event in events %}
+    <tr>
+      <td>{{ event.name }}</td>
+      <td>{{ event.organizing_department }}</td>
+      <td>{{ event.start_datetime|date:"M d, Y" }}</td>
+      <td>
+        {% if event.venue %}
+          <div><strong>Venue:</strong> {{ event.venue }}</div>
+        {% else %}
+          <div class="text-danger"><strong>Venue:</strong> Not assigned</div>
+        {% endif %}
+        <div>
+          <strong>Resources:</strong>
+          {% if event.resources.all %}
+            {% if event.resources.count %}
+              {{ event.resources.all|join:", " }}
+            {% else %}
+              <span class="text-danger">None assigned</span>
+            {% endif %}
+          {% else %}
+            <span class="text-danger">None assigned</span>
+          {% endif %}
+        </div>
+      </td>
+      <td>
+        <a href="{% url 'events:admin_edit_event' event.pk %}" class="btn btn-sm btn-outline-primary mb-1">Allocate / Edit</a>
+        {% if event.venue and event.resources.count %}
+          <a href="{% url 'events:approve_event' event.pk %}" class="btn btn-sm btn-success mb-1">Approve</a>
+        {% else %}
+          <a href="{% url 'events:admin_edit_event' event.pk %}?approve_after_save=1" class="btn btn-sm btn-success mb-1">Approve</a>
+        {% endif %}
+        <a href="{% url 'events:reject_event' event.pk %}" class="btn btn-sm btn-danger">Reject</a>
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5">No events awaiting approval.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

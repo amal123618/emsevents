@@ -1,0 +1,63 @@
+{% extends 'events/base.html' %}
+{% block content %}
+<h2>{{ event.name }}</h2>
+<p><strong>Type:</strong> {{ event.get_event_type_display }}</p>
+<p><strong>Organizing Department:</strong> {{ event.organizing_department }}</p>
+<p><strong>Starts:</strong> {{ event.start_datetime }}</p>
+<p><strong>Ends:</strong> {{ event.end_datetime }}</p>
+<p><strong>Venue:</strong> {{ event.venue }}</p>
+<p><strong>Description:</strong></p>
+<p>{{ event.description }}</p>
+
+{% if user.is_authenticated %}
+  {% if is_registered %}
+    <a href="{% url 'events:unregister' event.pk %}" class="btn btn-warning">Unregister</a>
+    {% if event.status == 'COMPLETED' %}
+    <a href="{% url 'events:submit_feedback' event.pk %}" class="btn btn-success ms-2">Give Feedback</a>
+    {% endif %}
+  {% else %}
+    {% if event.registration_required and can_register %}
+      <a href="{% url 'events:register' event.pk %}" class="btn btn-primary">Register</a>
+    {% endif %}
+  {% endif %}
+{% else %}
+  <p><a href="{% url 'events:login' %}">Log in</a> to register for this event.</p>
+{% endif %}
+
+{% if user.is_authenticated and is_registered and materials %}
+<hr>
+<h4>Materials</h4>
+<ul class="list-group mb-3">
+  {% for m in materials %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <span>{{ m.file.name }}</span>
+      <a href="{{ m.file.url }}" class="btn btn-sm btn-outline-primary" target="_blank">Download</a>
+    </li>
+  {% endfor %}
+  </ul>
+{% endif %}
+
+<hr>
+<h4>Feedback</h4>
+{% if feedbacks %}
+  <ul class="list-group mb-3">
+    {% for fb in feedbacks %}
+      <li class="list-group-item">
+        <strong>Rating:</strong> {{ fb.rating }} / 5
+        {% if fb.user %}
+          <small class="text-muted">by {{ fb.user.username }} on {{ fb.submitted_at }}</small>
+        {% else %}
+          <small class="text-muted">(anonymous) on {{ fb.submitted_at }}</small>
+        {% endif %}
+        {% if fb.comments %}
+          <br>
+          <span>{{ fb.comments }}</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No feedback submitted yet.</p>
+{% endif %}
+
+{% endblock %}

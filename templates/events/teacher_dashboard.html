@@ -1,0 +1,40 @@
+{% extends 'events/base.html' %}
+{% block content %}
+<h2>Teacher Dashboard</h2>
+
+<p class="text-muted">Use this page to <strong>propose new events</strong>. Once submitted, they go to the admin for approval and venue/resource allocation.</p>
+
+<div class="mb-3">
+  <a href="{% url 'events:create_event' %}" class="btn btn-primary">Propose New Event</a>
+</div>
+
+<h4>Upcoming Events</h4>
+{% if events %}
+  <ul class="list-group">
+    {% for event in events %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <strong>{{ event.name }}</strong><br>
+          <small>{{ event.start_datetime }}{% if event.venue %} at {{ event.venue }}{% else %} (venue not allocated yet){% endif %}</small><br>
+          <span class="badge 
+            {% if event.status == 'PENDING' %}bg-warning text-dark
+            {% elif event.status == 'APPROVED' %}bg-success
+            {% elif event.status == 'REJECTED' %}bg-danger
+            {% else %}bg-secondary
+            {% endif %}">
+            {{ event.get_status_display }}
+          </span>
+        </div>
+        <div>
+          <a href="{% url 'events:event_detail' event.pk %}" class="btn btn-outline-secondary btn-sm me-2">View</a>
+          <a href="{% url 'events:teacher_event_participants' event.pk %}" class="btn btn-info btn-sm me-2">Participants</a>
+          <a href="{% url 'events:upload_event_material' event.pk %}" class="btn btn-success btn-sm">Materials</a>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>You have not proposed any events yet. Click <strong>"Propose New Event"</strong> to submit your first event for approval.</p>
+{% endif %}
+
+{% endblock %}

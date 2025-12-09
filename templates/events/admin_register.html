@@ -1,0 +1,29 @@
+{% extends 'events/base.html' %}
+{% block content %}
+<h2>Admin Registration</h2>
+<form method="post" class="mt-3">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <div class="mb-3">
+    <label class="form-label" for="id_username">Username</label>
+    {{ form.username }}
+    {{ form.username.errors }}
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="id_email">Email</label>
+    {{ form.email }}
+    {{ form.email.errors }}
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="id_password1">Password</label>
+    {{ form.password1 }}
+    {{ form.password1.errors }}
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="id_password2">Confirm Password</label>
+    {{ form.password2 }}
+    {{ form.password2.errors }}
+  </div>
+  <button type="submit" class="btn btn-primary">Register Admin</button>
+</form>
+{% endblock %}

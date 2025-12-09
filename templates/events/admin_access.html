@@ -1,0 +1,18 @@
+{% extends 'events/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card mt-4">
+      <div class="card-body text-center">
+        <h3 class="card-title mb-4">Admin Access</h3>
+        <p class="mb-4">Choose an option below to continue as an administrator.</p>
+        <div class="d-grid gap-3">
+          <a href="{% url 'admin_register_ui' %}" class="btn btn-primary btn-lg">Register Admin</a>
+          <a href="{% url 'admin_login_ui' %}" class="btn btn-outline-light btn-lg">Admin Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

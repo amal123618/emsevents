@@ -1,0 +1,28 @@
+{% extends 'events/base.html' %}
+{% block content %}
+<h2>Upcoming Events</h2>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Department</th>
+      <th>Date & Time</th>
+      <th>Venue</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for event in events %}
+    <tr>
+      <td><a href="{% url 'events:event_detail' event.pk %}">{{ event.name }}</a></td>
+      <td>{{ event.get_event_type_display }}</td>
+      <td>{{ event.organizing_department }}</td>
+      <td>{{ event.start_datetime|date:"M d, Y H:i" }}</td>
+      <td>{{ event.venue }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5">No upcoming events.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

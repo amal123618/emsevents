@@ -1,0 +1,50 @@
+{% extends 'events/base.html' %}
+
+{% block content %}
+<h2>Parent Dashboard</h2>
+
+<div class="row mt-4">
+  {% if completed_parent_events %}
+    {% for event in completed_parent_events %}
+      {% with total=event.feedbacks.count %}
+      <div class="col-md-6 mb-4">
+        <div class="card h-100">
+          <div class="card-header">
+            {{ event.name }}
+          </div>
+          <div class="card-body">
+            <small class="text-muted d-block mb-2">Completed on {{ event.end_datetime }}</small>
+
+            {% if total %}
+              <small class="text-muted d-block mb-2">Feedback responses: {{ total }}</small>
+              <ul class="list-group list-group-flush">
+                {% for fb in event.feedbacks.all %}
+                  <li class="list-group-item py-1">
+                    <strong>Rating:</strong> {{ fb.rating }} / 5
+                    {% if fb.user %}
+                      <small class="text-muted"> by {{ fb.user.username }} on {{ fb.submitted_at }}</small>
+                    {% else %}
+                      <small class="text-muted"> (anonymous) on {{ fb.submitted_at }}</small>
+                    {% endif %}
+                    {% if fb.comments %}
+                      <br><span>{{ fb.comments }}</span>
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              <small class="text-muted">No feedback submitted yet.</small>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% endwith %}
+    {% endfor %}
+  {% else %}
+    <div class="col-12">
+      <p class="mb-0">No completed events with feedback to show yet.</p>
+    </div>
+  {% endif %}
+</div>
+
+{% endblock %}

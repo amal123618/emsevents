@@ -1,0 +1,20 @@
+{% extends 'events/base.html' %}
+{% block content %}
+<h2>{{ event.name }}</h2>
+<p><strong>Type:</strong> {{ event.get_event_type_display }}</p>
+<p><strong>Organizing Department:</strong> {{ event.organizing_department }}</p>
+<p><strong>When:</strong> {{ event.start_datetime }} – {{ event.end_datetime }}</p>
+<p><strong>Venue:</strong> {{ event.venue }}</p>
+<p><strong>Participant Group:</strong> {{ event.get_participant_group_display }}</p>
+<p><strong>Description:</strong> {{ event.description }}</p>
+
+{% if user.is_authenticated %}
+  {% if is_registered %}
+    <a href="{% url 'events:unregister' event.pk %}" class="btn btn-warning">Unregister</a>
+  {% elif event.status == 'APPROVED' %}
+    <a href="{% url 'events:register' event.pk %}" class="btn btn-primary">Register</a>
+  {% endif %}
+{% else %}
+  <p>Please log in to register.</p>
+{% endif %}
+{% endblock %}

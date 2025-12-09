@@ -1,0 +1,34 @@
+{% extends 'events/base.html' %}
+{% block content %}
+{% if event %}
+  {% if approve_after_save %}
+    <h2>Allocate & Approve Event</h2>
+    <p class="text-muted">Allocate <strong>venue</strong> and <strong>resources</strong> for this teacher's proposal. When you click <strong>Submit</strong>, the event will be <strong>approved in one step</strong> if all required fields are filled.</p>
+  {% else %}
+    <h2>Edit & Allocate Event</h2>
+    <p class="text-muted">As an admin, use this form to review the teacher's proposal and allocate <strong>venue</strong> and <strong>resources</strong> before approving.</p>
+  {% endif %}
+{% else %}
+  <h2>Propose New Event</h2>
+  <p class="text-muted">Fill in the details and submit. Your event will be sent to the admin for approval and venue/resource allocation.</p>
+{% endif %}
+{% if form.errors %}
+  <div class="alert alert-danger">
+    <strong>There were problems with your submission:</strong>
+    <ul class="mb-0">
+      {% for field, errors in form.errors.items %}
+        {% for error in errors %}
+          <li>
+            {% if field != '__all__' %}{{ field|capfirst }}: {% endif %}{{ error }}
+          </li>
+        {% endfor %}
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn btn-success">Submit</button>
+</form>
+{% endblock %}

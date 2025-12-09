@@ -1,0 +1,33 @@
+{% extends 'events/base.html' %}
+{% block content %}
+<h2>Upload Materials - {{ event.name }}</h2>
+
+<form method="post" enctype="multipart/form-data" class="mb-4">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <div class="mb-3">
+    <label class="form-label" for="id_file">File</label>
+    {{ form.file }}
+    {{ form.file.errors }}
+  </div>
+  <button type="submit" class="btn btn-primary">Upload</button>
+  <a href="{% url 'events:teacher_dashboard' %}" class="btn btn-secondary ms-2">Cancel</a>
+</form>
+
+<h4>Existing Materials</h4>
+{% if materials %}
+  <ul class="list-group">
+    {% for m in materials %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <a href="{{ m.file.url }}" target="_blank">{{ m.file.name }}</a><br>
+          <small>Uploaded at {{ m.uploaded_at }} by {{ m.uploaded_by.username }}</small>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No materials uploaded yet.</p>
+{% endif %}
+
+{% endblock %}

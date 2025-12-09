@@ -1,0 +1,38 @@
+{% extends 'events/base.html' %}
+{% block content %}
+<h2>Participants - {{ event.name }}</h2>
+
+{% if registrations %}
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Registered At</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for reg in registrations %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ reg.user.username }}</td>
+        <td>{{ reg.user.email }}</td>
+        <td>{{ reg.registered_at }}</td>
+        <td>
+          <form method="post" action="{% url 'events:teacher_remove_participant' event.pk reg.user.pk %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No participants registered yet.</p>
+{% endif %}
+
+<a href="{% url 'events:teacher_dashboard' %}" class="btn btn-secondary">Back to Teacher Dashboard</a>
+{% endblock %}

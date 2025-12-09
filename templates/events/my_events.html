@@ -1,0 +1,22 @@
+{% extends 'events/base.html' %}
+{% block content %}
+<h2>My Events</h2>
+
+{% if events %}
+  <div class="list-group">
+    {% for event in events %}
+      <a href="{% url 'events:event_detail' event.pk %}" class="list-group-item list-group-item-action mb-2">
+        <div class="d-flex w-100 justify-content-between">
+          <h5 class="mb-1">{{ event.name }}</h5>
+          <small>{{ event.get_status_display }}</small>
+        </div>
+        <p class="mb-1">{{ event.description|truncatechars:120 }}</p>
+        <small>{{ event.start_datetime }} at {{ event.venue }}</small>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>You have not created any events yet.</p>
+{% endif %}
+
+{% endblock %}
